@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbita — динамические цены на цифровых меню</title>
+<meta name="description" content="Orbita поднимает цены на 3–10% в часы пикового спроса и возвращает их обратно — автоматически, на всех экранах и кассах сети. Посчитайте дополнительную выручку для своей сети.">
+<meta property="og:title" content="Orbita — динамические цены на цифровых меню">
+<meta property="og:description" content="Превращайте часы пик в дополнительную выручку: +3–10% к цене только тогда, когда спрос максимальный.">
+<meta property="og:image" content="assets/img/coffee-board.jpg">
+<meta name="theme-color" content="#0a84e8">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ================= Шапка ================= -->
+<header class="topbar" id="top">
+  <div class="container topbar-in">
+    <a href="#top" class="logo" aria-label="Orbita Board — на главную">
+      <span class="logo-o" aria-hidden="true"></span><span class="logo-word">RBITA</span><span class="logo-sub">BOARD</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="#how">Как работает</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#pilot">Пилот</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a href="#lead" class="btn btn-primary btn-sm topbar-cta">Запросить демо</a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= Первый экран ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span>Новое в Orbita · динамические цены</span>
+      <h1>Часы пик&nbsp;— это <span class="hl">дополнительная выручка</span>, а&nbsp;не&nbsp;только очередь</h1>
+      <p class="lead">Orbita поднимает цены на&nbsp;<b>3–10%</b> в&nbsp;часы максимального спроса и&nbsp;возвращает их обратно&nbsp;— автоматически, на&nbsp;всех цифровых меню и&nbsp;кассах сети за&nbsp;3&nbsp;секунды.</p>
+      <div class="hero-cta">
+        <a href="#calc" class="btn btn-primary btn-lg">Посчитать доп. выручку</a>
+        <a href="#lead" class="btn btn-ghost btn-lg">Запустить пилот →</a>
+      </div>
+      <ul class="hero-facts">
+        <li><b>3–10%</b><span>коридор наценки только в&nbsp;пик</span></li>
+        <li><b>3 сек</b><span>цена на&nbsp;экранах и&nbsp;кассе</span></li>
+        <li><b>0</b><span>ручных действий на&nbsp;точках</span></li>
+      </ul>
+    </div>
+
+    <!-- Живое демо: экран меню меняет цены по времени суток -->
+    <div class="hero-demo" aria-label="Демонстрация: цены на экране меню меняются в течение дня">
+      <div class="board" id="board">
+        <div class="board-top">
+          <div class="board-brand">Кофе &amp; выпечка</div>
+          <div class="board-status" id="boardStatus"><span class="pulse"></span><span id="boardMode">Обычные цены</span></div>
+        </div>
+        <ul class="board-menu" id="boardMenu"></ul>
+        <div class="board-foot">
+          <span id="boardClock">07:00</span>
+          <span class="board-sync">● цены синхронизированы с кассой</span>
+        </div>
+      </div>
+      <div class="board-stand" aria-hidden="true"></div>
+
+      <div class="daybar" role="group" aria-label="Время суток">
+        <div class="daybar-head">
+          <span>Спрос по часам</span>
+          <button type="button" class="daybar-play" id="dayPlay" aria-pressed="true">❚❚ пауза</button>
+        </div>
+        <div class="daybar-bars" id="dayBars"></div>
+        <div class="daybar-legend"><span><i class="lg lg-norm"></i>обычная цена</span><span><i class="lg lg-peak"></i>пик · +<span id="heroPct">5</span>%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Логотипы / доверие ================= -->
+<section class="trust">
+  <div class="container trust-in">
+    <p>Orbita уже работает в&nbsp;HoReCa и&nbsp;розничных сетях</p>
+    <ul>
+      <li><b>300</b> магазинов<br><span>сеть мясной и&nbsp;молочной продукции</span></li>
+      <li><b>23+</b> точки<br><span>сеть разливных напитков</span></li>
+      <li><b>+15–16%</b><br><span>средний чек в&nbsp;пилотах</span></li>
+      <li><b>−80%</b><br><span>остатков с&nbsp;долгим сроком хранения</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= Проблема ================= -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker">Почему это работает</span>
+      <h2>В&nbsp;пик гость покупает не&nbsp;из‑за цены, а&nbsp;потому что ему нужно сейчас</h2>
+      <p class="sec-lead">Утренний кофе по&nbsp;дороге в&nbsp;офис, бизнес‑ланч, пиво в&nbsp;пятницу вечером. В&nbsp;эти часы спрос почти не&nbsp;чувствителен к&nbsp;разнице в&nbsp;10–20&nbsp;₽, а&nbsp;сеть продаёт по&nbsp;той&nbsp;же цене, что и&nbsp;в&nbsp;пустой вторник в&nbsp;15:00.</p>
+    </div>
+
+    <div class="compare">
+      <div class="compare-card compare-bad">
+        <h3>Сейчас: одна цена на весь день</h3>
+        <ul>
+          <li>В&nbsp;пик очередь и&nbsp;максимальная загрузка, а&nbsp;маржа&nbsp;— как в&nbsp;тихие часы</li>
+          <li>Менять цены вручную на&nbsp;каждой точке долго и&nbsp;рискованно: ценники, кассы, экраны расходятся</li>
+          <li>Цена на&nbsp;экране не&nbsp;совпала с&nbsp;кассой&nbsp;— конфликт с&nbsp;гостем и&nbsp;риск штрафа</li>
+          <li>Нет данных, чтобы понять, сколько на&nbsp;самом деле можно заработать</li>
+        </ul>
+      </div>
+      <div class="compare-card compare-good">
+        <h3>С&nbsp;Orbita: цена следует за&nbsp;спросом</h3>
+        <ul>
+          <li>Правило «пятница 18:00–22:00 → +5%» запускается само по&nbsp;всей сети</li>
+          <li>Экран и&nbsp;касса получают одну и&nbsp;ту&nbsp;же цену за&nbsp;3&nbsp;секунды</li>
+          <li>После пика цены автоматически возвращаются к&nbsp;базовым</li>
+          <li>Эффект видно в&nbsp;отчёте: выручка, средний чек, SKU в&nbsp;чеке, трафик</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Как работает ================= -->
+<section class="section section-soft" id="how">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker">Как работает</span>
+      <h2>Динамические цены в&nbsp;4&nbsp;шага</h2>
+    </div>
+    <ol class="steps">
+      <li class="step-card">
+        <span class="step-n">01</span>
+        <h3>Находим пики по&nbsp;данным кассы</h3>
+        <p>Orbita подключается к&nbsp;POS и&nbsp;показывает, в&nbsp;какие дни и&nbsp;часы спрос максимальный по&nbsp;каждой точке.</p>
+      </li>
+      <li class="step-card">
+        <span class="step-n">02</span>
+        <h3>Задаём правила</h3>
+        <p>Время, дни недели, праздники, погода. Наценка 3–10%, только на&nbsp;выбранные категории, с&nbsp;округлением до&nbsp;«красивой» цены.</p>
+      </li>
+      <li class="step-card">
+        <span class="step-n">03</span>
+        <h3>Цены меняются сами</h3>
+        <p>В&nbsp;нужный момент новая цена одновременно появляется на&nbsp;менюбордах и&nbsp;в&nbsp;кассе. Работает и&nbsp;при&nbsp;пропаже интернета.</p>
+      </li>
+      <li class="step-card">
+        <span class="step-n">04</span>
+        <h3>Считаем эффект</h3>
+        <p>Сравниваем тестовые и&nbsp;контрольные точки: выручка, средний чек, количество позиций в&nbsp;чеке, поток гостей.</p>
+      </li>
+    </ol>
+
+    <!-- Конструктор правила (визуальный пример интерфейса) -->
+    <div class="rule">
+      <div class="rule-ui" aria-label="Пример правила динамической цены в интерфейсе Orbita">
+        <div class="rule-bar"><i></i><i></i><i></i><span>Orbita · Правила цен</span></div>
+        <div class="rule-body">
+          <div class="rule-title">Пятничный вечер <span class="tag tag-on">активно</span></div>
+          <div class="rule-grid">
+            <div><label>Когда</label><div class="pill">Пт, Сб · 18:00–22:00</div></div>
+            <div><label>Где</label><div class="pill">Москва · 12 точек</div></div>
+            <div><label>Что</label><div class="pill">Разливное, снеки</div></div>
+            <div><label>Наценка</label><div class="pill pill-accent">+5%</div></div>
+            <div><label>Округление</label><div class="pill">до 5 ₽</div></div>
+            <div><label>Кроме</label><div class="pill">акционные позиции</div></div>
+          </div>
+          <div class="rule-preview">
+            <span>Пшеничное 0,5&nbsp;л</span><s>125&nbsp;₽</s><b>130&nbsp;₽</b>
+          </div>
+        </div>
+      </div>
+      <div class="rule-copy">
+        <h3>Вы контролируете каждую наценку</h3>
+        <ul class="checks">
+          <li><b>Коридор и&nbsp;потолок.</b> Наценка не&nbsp;выйдет за&nbsp;заданный процент, даже если правила пересекаются.</li>
+          <li><b>Локальная гибкость.</b> Центральный офис задаёт рамки, точка или франчайзи&nbsp;— свои пики и&nbsp;стоп‑листы.</li>
+          <li><b>Исключения.</b> Социально значимые товары, акции и&nbsp;комбо остаются по&nbsp;базовой цене.</li>
+          <li><b>Откат в&nbsp;один клик.</b> Вернуть базовые цены во&nbsp;всей сети&nbsp;— 3&nbsp;секунды.</li>
+          <li><b>Журнал изменений.</b> Видно, кто, когда и&nbsp;какую цену поменял на&nbsp;какой точке.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Сценарии ================= -->
+<section class="section" id="scenarios">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker">Когда включать</span>
+      <h2>Типичные пики, на&nbsp;которых сети зарабатывают</h2>
+    </div>
+    <div class="scen-tabs" role="tablist" aria-label="Сегменты">
+      <button role="tab" aria-selected="true" data-scen="coffee">Кофейни</button>
+      <button role="tab" aria-selected="false" data-scen="fast">Фастфуд</button>
+      <button role="tab" aria-selected="false" data-scen="beer">Разливные напитки</button>
+      <button role="tab" aria-selected="false" data-scen="retail">Магазины у&nbsp;дома</button>
+    </div>
+    <div class="scen-panel" id="scenPanel" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- ================= Калькулятор ================= -->
+<section class="section section-calc" id="calc">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker">Калькулятор</span>
+      <h2>Сколько денег вы теряете, когда НЕ&nbsp;повышаете цены?</h2>
+      <p class="sec-lead">Посчитайте, как динамические цены Orbita превращают высокий спрос в&nbsp;дополнительную выручку&nbsp;— на&nbsp;одной точке и&nbsp;на&nbsp;всей сети. Цифры по&nbsp;умолчанию&nbsp;— пример сети разливных напитков, замените на&nbsp;свои.</p>
+    </div>
+
+    <div class="calc-layout">
+      <!-- Ввод -->
+      <section class="card" aria-labelledby="inputs-title">
+        <h3 class="card-title" id="inputs-title">Ваши цифры</h3>
+
+        <div class="c-step">
+          <div class="c-step-head">
+            <span class="c-step-label" id="revLabel">Выручка одной точки за смену высокого спроса</span>
+            <div class="seg" role="group" aria-label="Способ ввода выручки">
+              <button type="button" data-mode="revenue" aria-pressed="true">Знаю выручку</button>
+              <button type="button" data-mode="products" aria-pressed="false">По товарам</button>
+            </div>
+          </div>
+
+          <div class="mode-panel" data-panel="revenue">
+            <div class="with-unit">
+              <input type="text" inputmode="numeric" class="num big-input" id="revenue" value="73 350" aria-labelledby="revLabel">
+              <span class="unit">₽</span>
+            </div>
+          </div>
+
+          <div class="mode-panel" data-panel="products" hidden>
+            <table class="prod-table">
+              <thead><tr><th>Товар</th><th class="r c-price">Цена, ₽/л</th><th class="r c-qty">Литров за смену</th><th></th></tr></thead>
+              <tbody id="prodRows"></tbody>
+            </table>
+            <button type="button" class="add" id="addProd">+ Добавить товар</button>
+            <div class="derived">Выручка за смену: <b id="prodRevenue">—</b></div>
+          </div>
+        </div>
+
+        <div class="c-step">
+          <div class="c-step-head">
+            <span class="c-step-label" id="pctLabel">На сколько повышать цену в пик</span>
+            <span class="c-step-hint" id="pctRub"></span>
+          </div>
+          <div class="pct-row">
+            <div class="chips" role="group" aria-label="Готовые варианты повышения цены" id="pctChips">
+              <button type="button" class="chip" data-pct="3">3%</button>
+              <button type="button" class="chip" data-pct="5">5%</button>
+              <button type="button" class="chip" data-pct="8">8%</button>
+              <button type="button" class="chip" data-pct="10">10%</button>
+            </div>
+            <input type="range" id="pctRange" min="1" max="20" step="0.5" value="5" aria-labelledby="pctLabel">
+            <div class="with-unit pct-value"><input type="text" inputmode="decimal" class="num" id="pct" value="5" aria-label="Повышение цены, %"><span class="unit">%</span></div>
+          </div>
+        </div>
+
+        <div class="c-step pair">
+          <div>
+            <div class="c-step-head"><span class="c-step-label" id="pointsLabel">Количество точек продаж</span></div>
+            <div class="stepper">
+              <button type="button" data-step="points" data-delta="-1" aria-label="Меньше точек">−</button>
+              <input type="text" inputmode="numeric" class="num" id="points" value="10" aria-labelledby="pointsLabel">
+              <button type="button" data-step="points" data-delta="1" aria-label="Больше точек">+</button>
+            </div>
+          </div>
+          <div>
+            <div class="c-step-head"><span class="c-step-label" id="shiftsLabel">Количество смен повышенного спроса в месяц</span></div>
+            <div class="stepper">
+              <button type="button" data-step="shifts" data-delta="-1" aria-label="Меньше смен">−</button>
+              <input type="text" inputmode="numeric" class="num" id="shifts" value="8" aria-labelledby="shiftsLabel">
+              <button type="button" data-step="shifts" data-delta="1" aria-label="Больше смен">+</button>
+            </div>
+            <div class="chips" role="group" aria-label="Типичные варианты" id="shiftChips">
+              <button type="button" class="chip" data-shifts="8">Пт и Сб — 8</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Итоги -->
+      <section class="card results" aria-labelledby="results-title" aria-live="polite">
+        <h3 class="card-title" id="results-title">Итог расчёта</h3>
+
+        <p class="group-title">1 точка · 1 смена высокого спроса</p>
+        <div class="row"><span class="label">Выручка в смены высокого спроса</span><span class="value" id="rBase">—</span></div>
+        <div class="row"><span class="label">С динамическими ценами</span><span class="value" id="rDyn">—</span></div>
+
+        <div class="highlight">
+          <div class="label">Дополнительная выручка</div>
+          <div class="big" id="rExtra">—</div>
+          <div class="pct"><b id="rPct">—</b> к выручке пиковых смен</div>
+        </div>
+
+        <div class="network-res">
+          <p class="group-title" id="netTitle">Вся сеть</p>
+          <div class="row"><span class="label">Доп. выручка за месяц</span><span class="value" id="rNetMonth">—</span></div>
+          <div class="row strong"><span class="label">Доп. выручка за год</span><span class="value" id="rNetYear">—</span></div>
+        </div>
+
+        <a href="#lead" class="btn btn-primary btn-block" id="calcCta">Проверить на моей сети →</a>
+
+        <p class="note">Ориентировочный расчёт: наценка применяется ко всему объёму рабочих дней с повышенным спросом, при этом объем продаж неизменный. Реальный эффект зависит от вашего бизнеса.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Не только цены: рост чека ================= -->
+<section class="section" id="aov">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker">Больше, чем наценка</span>
+      <h2>Экран в&nbsp;пик продаёт не&nbsp;только дороже, но&nbsp;и&nbsp;больше</h2>
+      <p class="sec-lead">Пока цена растёт на&nbsp;несколько процентов, Orbita показывает гостю то, что увеличивает чек: комбо, большой объём, дополнения.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat">
+        <div class="feat-ico" aria-hidden="true">₽</div>
+        <h3>Средний чек</h3>
+        <p>Выделяйте комбо и&nbsp;большие порции в&nbsp;пиковые часы&nbsp;— гость выбирает больше, не&nbsp;замечая наценку.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-ico" aria-hidden="true">+1</div>
+        <h3>SKU в&nbsp;чеке</h3>
+        <p>«Добавьте десерт к&nbsp;кофе», «снеки к&nbsp;пиву»&nbsp;— кросс‑продажи по&nbsp;расписанию сразу по&nbsp;всей сети.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-ico" aria-hidden="true">↓</div>
+        <h3>Спокойные часы</h3>
+        <p>Зеркальное правило: скидка в&nbsp;провалы спроса перетягивает часть гостей из&nbsp;пика и&nbsp;разгружает очередь.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-ico" aria-hidden="true">⌛</div>
+        <h3>Остатки до&nbsp;списания</h3>
+        <p>Вечером&nbsp;— цена ниже на&nbsp;товары с&nbsp;коротким сроком, закончившееся скрывает умный стоп‑лист.</p>
+      </article>
+    </div>
+
+    <div class="gallery">
+      <figure><img src="assets/img/sc-lunch.jpg" alt="Экран «Время обеда» с бизнес-ланчем в обеденные часы" loading="lazy"><figcaption>В&nbsp;обед</figcaption></figure>
+      <figure><img src="assets/img/sc-evening.jpg" alt="Экран «Блюдо дня» вечером" loading="lazy"><figcaption>Вечером</figcaption></figure>
+      <figure><img src="assets/img/sc-weekend.jpg" alt="Экран «Семейные выходные»" loading="lazy"><figcaption>В&nbsp;выходные</figcaption></figure>
+      <figure><img src="assets/img/sc-snow.jpg" alt="Экран акции на незамерзайку в снегопад" loading="lazy"><figcaption>По&nbsp;погоде</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Кейсы ================= -->
+<section class="section section-soft" id="cases">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker">Кейсы</span>
+      <h2>Orbita уже работает в&nbsp;HoReCa и&nbsp;розничных сетях</h2>
+    </div>
+
+    <article class="case">
+      <img class="case-img" src="assets/img/install-foodcourt.jpg" alt="Цифровые меню Orbita над прилавком" loading="lazy">
+      <div class="case-body">
+        <div class="case-meta"><span class="tag">Разливные напитки</span><span>23+ точки в&nbsp;городе</span></div>
+        <h3>Сеть разливных напитков: выручка в&nbsp;выходные выросла за&nbsp;счёт динамических ценников</h3>
+        <dl class="case-dl">
+          <div><dt>Задача</dt><dd>Увеличить выручку и&nbsp;средний чек, продавать товарные остатки.</dd></div>
+          <div><dt>Решение</dt><dd>Мониторы в&nbsp;зоне продаж, акции и&nbsp;спецпредложения, динамически изменяемые цены в&nbsp;выходные и&nbsp;праздники.</dd></div>
+        </dl>
+        <ul class="case-kpi">
+          <li><b>+16%</b><span>средний чек за&nbsp;счёт доп. продаж</span></li>
+          <li><b>−80%</b><span>остатков с&nbsp;длительным сроком хранения</span></li>
+          <li><b>↑</b><span>выручка в&nbsp;выходные и&nbsp;праздники</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="case case-rev">
+      <img class="case-img" src="assets/img/install-counter.jpg" alt="Парные экраны Orbita в кассовой зоне" loading="lazy">
+      <div class="case-body">
+        <div class="case-meta"><span class="tag">Ритейл</span><span>300 магазинов</span></div>
+        <h3>Региональная сеть мясной и&nbsp;молочной продукции</h3>
+        <dl class="case-dl">
+          <div><dt>Задача</dt><dd>Повысить прибыльность точек сети.</dd></div>
+          <div><dt>Решение</dt><dd>Orbita подключена к&nbsp;кассовому оборудованию, парные мониторы в&nbsp;кассовой зоне и&nbsp;экраны с&nbsp;акциями.</dd></div>
+        </dl>
+        <ul class="case-kpi">
+          <li><b>+15%</b><span>средний чек</span></li>
+          <li><b>↑</b><span>товаров в&nbsp;чеке</span></li>
+          <li><b>3 года</b><span>план оснащения всех магазинов после пилота</span></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= Платформа ================= -->
+<section class="section" id="platform">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker">Платформа</span>
+      <h2>Три компонента&nbsp;— одна система</h2>
+      <p class="sec-lead">Динамические цены работают поверх платформы Orbita для управления цифровыми меню. Подходят уже установленные экраны.</p>
+    </div>
+    <div class="platform">
+      <img src="assets/img/components.jpg" alt="Ноутбук с интерфейсом Orbita, экран с меню и ТВ-приставка" class="platform-img" loading="lazy">
+      <ul class="platform-list">
+        <li>
+          <h3>Orbita Player</h3>
+          <p>Видеоплеер для экранов с&nbsp;интеграцией с&nbsp;POS. Автономная работа офлайн, синхронизация цен за&nbsp;3&nbsp;секунды, 4K 60&nbsp;FPS.</p>
+        </li>
+        <li>
+          <h3>ТВ‑приставка</h3>
+          <p>Превращает любой HDMI‑экран в&nbsp;управляемый цифровой борд.</p>
+        </li>
+        <li>
+          <h3>Программа для маркетолога</h3>
+          <p>Меню, цены, фото, видео и&nbsp;правила динамических цен&nbsp;— без дизайнера, из&nbsp;одного окна.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="mini-feats">
+      <div><b>Мгновенное обновление цен</b><span>Изменили в&nbsp;товароучётной системе&nbsp;— через 3&nbsp;сек на&nbsp;всех экранах. По&nbsp;дивизионам, регионам, городам.</span></div>
+      <div><b>Умный стоп‑лист</b><span>Позиция закончилась&nbsp;— синхронизация с&nbsp;кассой за&nbsp;5&nbsp;секунд, экран её не&nbsp;показывает.</span></div>
+      <div><b>Календарь и&nbsp;расписание</b><span>Меню и&nbsp;цены переключаются по&nbsp;времени суток, дням недели, датам и&nbsp;погоде.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Для кого ================= -->
+<section class="section section-soft" id="segments">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker">Для кого</span>
+      <h2>Orbita для сетей, которым нужен контроль</h2>
+    </div>
+    <ul class="seg-grid">
+      <li><h3>Кофейни и&nbsp;фастфуд</h3><p>Утренний и&nbsp;обеденный пик, сезонные предложения&nbsp;— из&nbsp;одного центра.</p></li>
+      <li><h3>Магазины разливных напитков</h3><p>Пятница и&nbsp;суббота вечером, праздники, матчи.</p></li>
+      <li><h3>Продуктовые магазины</h3><p>Вечерний пик после работы, распродажа остатков до&nbsp;списания.</p></li>
+      <li><h3>Франчайзеры</h3><p>Единые правила сети и&nbsp;локальная гибкость для франчайзи.</p></li>
+      <li><h3>Сети АЗС</h3><p>Кафе и&nbsp;сопутствующие товары в&nbsp;часы трассового трафика.</p></li>
+      <li><h3>Аптеки</h3><p>Акции и&nbsp;спецпредложения в&nbsp;едином управлении (без наценки на&nbsp;ЖНВЛП).</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= Пилот ================= -->
+<section class="section" id="pilot">
+  <div class="container pilot">
+    <div class="pilot-copy">
+      <span class="kicker">Пилот</span>
+      <h2>Проверьте гипотезу на&nbsp;своей сети&nbsp;— без риска</h2>
+      <p class="sec-lead">Вы выделяете группу тестовых точек, мы подключаем Orbita на&nbsp;специальных условиях и&nbsp;считаем результат против контрольной группы.</p>
+      <ol class="timeline">
+        <li><b>Неделя 1</b><span>Подключение к&nbsp;кассе, выбор тестовых и&nbsp;контрольных точек, анализ пиков.</span></li>
+        <li><b>Недели 2–9</b><span>Правила динамических цен работают в&nbsp;пик. Сравниваем с&nbsp;контролем каждую неделю.</span></li>
+        <li><b>Итог</b><span>Отчёт по&nbsp;KPI: выручка, средний чек, SKU в&nbsp;чеке, трафик. Решение о&nbsp;масштабировании&nbsp;— за&nbsp;вами.</span></li>
+      </ol>
+      <a href="#lead" class="btn btn-primary btn-lg">Обсудить пилот</a>
+    </div>
+    <div class="pilot-visual">
+      <img src="assets/img/install-coffeelike.jpg" alt="Цифровые меню в кофейне" class="circ circ-1" loading="lazy">
+      <img src="assets/img/marketer.jpg" alt="Маркетолог настраивает меню в интерфейсе Orbita" class="circ circ-2" loading="lazy">
+      <img src="assets/img/coffee-board.jpg" alt="Меню кофейни со скидкой на экране" class="circ circ-3" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA-баннер ================= -->
+<section class="banner">
+  <div class="container"><div class="banner-in">
+    <h2>Запустите умные экраны в&nbsp;своей сети&nbsp;— запросите демо Orbita</h2>
+    <a href="#lead" class="btn btn-white btn-lg">Запросить демо →</a>
+  </div></div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="container narrow">
+    <div class="sec-head">
+      <span class="kicker">FAQ</span>
+      <h2>Важное о&nbsp;динамических ценах</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Это законно&nbsp;— менять цену в&nbsp;течение дня?</summary>
+        <p>Да. Продавец вправе устанавливать цены, главное&nbsp;— чтобы гость видел актуальную цену до&nbsp;покупки, и&nbsp;она совпадала с&nbsp;ценой на&nbsp;кассе. Orbita меняет цену на&nbsp;экране и&nbsp;в&nbsp;кассе одновременно. Для товаров с&nbsp;регулируемой наценкой правила просто не&nbsp;применяются.</p>
+      </details>
+      <details>
+        <summary>Не&nbsp;уйдут ли гости к&nbsp;конкурентам?</summary>
+        <p>Наценка 3–10% действует только в&nbsp;часы, когда спрос максимальный и&nbsp;гость меньше всего чувствителен к&nbsp;цене. Пилот на&nbsp;тестовой группе точек с&nbsp;контрольной группой показывает реальное влияние на&nbsp;трафик до&nbsp;масштабирования.</p>
+      </details>
+      <details>
+        <summary>Что, если на&nbsp;точке пропал интернет?</summary>
+        <p>Orbita Player работает автономно: расписание и&nbsp;правила хранятся на&nbsp;устройстве, цены переключаются по&nbsp;времени даже офлайн.</p>
+      </details>
+      <details>
+        <summary>Можно ли подключить Orbita к&nbsp;кассе?</summary>
+        <p>Да, Orbita интегрируется с&nbsp;POS‑системами: цены и&nbsp;стоп‑листы синхронизируются в&nbsp;обе стороны.</p>
+      </details>
+      <details>
+        <summary>Можно ли использовать уже установленные экраны?</summary>
+        <p>Да. ТВ‑приставка Orbita превращает любой экран с&nbsp;HDMI в&nbsp;управляемый цифровой борд.</p>
+      </details>
+      <details>
+        <summary>Как задать разные правила для разных точек?</summary>
+        <p>Правила назначаются на&nbsp;дивизион, регион, город или отдельную точку. Центральный офис задаёт коридор наценки, точка&nbsp;— свои пики и&nbsp;стоп‑листы.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Форма ================= -->
+<section class="section lead-sec" id="lead">
+  <div class="container">
+    <div class="lead-card">
+      <div class="lead-copy">
+        <h2>Готовы увидеть Orbita в&nbsp;действии?</h2>
+        <p>Оставьте контакты&nbsp;— мы свяжемся, покажем динамические цены на&nbsp;демо и&nbsp;предложим условия пилота.</p>
+        <div class="lead-calc" id="leadCalc" hidden>
+          <span>Ваш расчёт из&nbsp;калькулятора</span>
+          <b id="leadCalcValue">—</b>
+        </div>
+      </div>
+      <form class="lead-form" id="leadForm" novalidate>
+        <div class="field">
+          <label for="fName">Ваше имя</label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="Иван Иванов" required>
+        </div>
+        <div class="field">
+          <label for="fPhone">Телефон</label>
+          <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (000) 000-00-00" required>
+        </div>
+        <div class="field">
+          <label for="fEmail">Email</label>
+          <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="name@company.ru">
+        </div>
+        <div class="field">
+          <label for="fSegment">Сегмент</label>
+          <select id="fSegment" name="segment">
+            <option>Кофейни</option>
+            <option>Фастфуд / общепит</option>
+            <option>Разливные напитки</option>
+            <option>Продуктовый ритейл</option>
+            <option>АЗС</option>
+            <option>Аптеки</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fPoints">Количество точек</label>
+          <select id="fPoints" name="points">
+            <option>1–5</option>
+            <option selected>6–20</option>
+            <option>21–100</option>
+            <option>Более 100</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fCompany">Компания</label>
+          <input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Название сети">
+        </div>
+        <input type="hidden" name="calc" id="fCalc">
+        <label class="consent"><input type="checkbox" id="fConsent" required> Согласен на&nbsp;обработку персональных данных</label>
+        <button type="submit" class="btn btn-white btn-lg btn-block">Запросить демо →</button>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-in">
+    <a href="#top" class="logo logo-sm" aria-label="Orbita Board"><span class="logo-o" aria-hidden="true"></span><span class="logo-word">RBITA</span><span class="logo-sub">BOARD</span></a>
+    <span>Сервис для управления цифровыми меню, ценами и&nbsp;акциями в&nbsp;точках продаж</span>
+    <span>© <span id="year">2026</span> Orbita</span>
+  </div>
+</footer>
+
+<script src="assets/js/calculator.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
